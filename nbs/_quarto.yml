@@ -12,7 +12,6 @@ format:
     css: styles.css
     toc: true
     toc-depth: 4
-    keep-md: true
   commonmark: default
 
 website:
@@ -21,14 +20,6 @@ website:
   repo-actions: [issue]
   sidebar:
     style: floating
-    contents:
-      - auto: "/*.ipynb"
-      - section: Tutorials
-        contents: tutorials/*
-      - section: Explanations
-        contents: explanations/*
-      - section: API
-        contents: api/*
   favicon: favicon.png
   navbar:
     background: primary
@@ -59,4 +50,4 @@ website:
         href: https://twitter.com/fastdotai
         aria-label: Fast.ai Twitter
 
-metadata-files: [nbdev.yml]
+metadata-files: [nbdev.yml, sidebar.yml]

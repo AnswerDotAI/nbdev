@@ -16,21 +16,6 @@ from fastcore.nbio import *
 from fastcore.imports import *
 import yaml
 
-# %% ../nbs/api/09_frontmatter.ipynb #6d13ecdb
-_RE_FM_BASE=r'''^---\s*
-(.*?\S+.*?)
----\s*'''
-
-_re_fm_md = re.compile(_RE_FM_BASE, flags=re.DOTALL)
-
-
-# %% ../nbs/api/09_frontmatter.ipynb #1725f3b9
-def _fm2dict_md(s:str):
-    "Load YAML frontmatter opening a markdown file (body allowed) into a `dict`"
-    match = _re_fm_md.search(s.strip())
-    return yaml.safe_load(match.group(1)) if match else {}
-
-
 # %% ../nbs/api/09_frontmatter.ipynb #1b5d9d32
 def _dict2fm(d): return f'---\n{yaml.dump(d)}\n---\n\n'
 def _insertfm(nb, fm): nb.cells.insert(0, mk_cell(_dict2fm(fm), 'raw'))

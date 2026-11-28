@@ -59,21 +59,3 @@ notation: /why
 
 - update affected prose, displays, assertions together; reread touched narrative for readability; `nbdev-test <nb>`
 """
-
-__docs__ = {
-    'Docs': [
-        ('Getting started', 'getting_started.html.md', 'Install and project setup'),
-        ('Tutorial', 'tutorials/tutorial.html.md', 'End-to-end nbdev walkthrough'),
-        ('Best practices', 'tutorials/best_practices.html.md', 'Workflow and repo conventions'),
-        ('API list', 'apilist.txt', 'All nbdev functions and methods'),
-    ],
-    'Optional': [
-        ('Git-friendly Jupyter', 'tutorials/git_friendly_jupyter.html.md', 'Git hooks for clean diffs and merges'),
-        ('Blogging', 'tutorials/blogging.html.md', 'Blog with notebooks'),
-        ('Pre-commit hooks', 'tutorials/pre_commit.html.md', 'Git pre-commit hooks'),
-        ('Documentation-only sites', 'tutorials/docs_only.html.md', 'Quarto docs site without a library'),
-        ('Modular nbdev', 'tutorials/modular_nbdev.html.md', 'Use tools independently'),
-        ('Writing nbdev plugins', 'tutorials/extensions.html.md', 'Custom NBProcessor processors'),
-        ('Migrating', 'tutorials/migrating.html.md', 'Migrate nbdev1 repo to nbdev2+'),
-    ],
-}

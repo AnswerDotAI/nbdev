@@ -22,6 +22,7 @@ from .frontmatter import *
 from fastcore.nbio import *
 from fastcore.imports import *
 from fastcore.xtras import *
+from fastcore.script import CliError
 import sys,yaml
 
 # %% ../nbs/api/10_processors.ipynb #8ab33554

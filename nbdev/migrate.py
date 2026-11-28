@@ -11,7 +11,7 @@ __all__ = ['MigrateProc', 'fp_md_fm', 'migrate_nb', 'migrate_md', 'nbdev_migrate
 from .process import *
 from fastcore.nbio import first_code_ln, langs, read_nb
 from .frontmatter import *
-from .frontmatter import _fm2dict_md, _re_fm_md, _dict2fm, _insertfm
+from .frontmatter import _dict2fm, _insertfm
 from .processors import *
 from .config import get_config, pyproject_tmpl, nbdev_defaults
 from fastcore.project import set_version
@@ -97,13 +97,9 @@ class MigrateProc(Processor):
 # %% ../nbs/api/16_migrate.ipynb #d5d575f3-b3b8-487d-8740-b1ebdccf6b34
 def fp_md_fm(path):
     "Make fastpages front matter in markdown files quarto compliant."
-    p = Path(path)
-    md = p.read_text()
-    fm = _fm2dict_md(md)
-    if fm:
-        fm = _fp_convert(fm, path)
-        return _re_fm_md.sub(_dict2fm(fm), md)
-    else: return md 
+    md = Path(path).read_text()
+    fm, body = frontmatter(md)
+    return _dict2fm(_fp_convert(fm, path)) + body.lstrip('\n') if fm else md
 
 # %% ../nbs/api/16_migrate.ipynb #1abf7dc6-4a01-4c44-bdc3-0147820091ca
 _alias = merge({k:'code-fold: true' for k in ['collapse', 'collapse_input', 'collapse_hide']}, 

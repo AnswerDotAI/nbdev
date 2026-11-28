@@ -65,38 +65,48 @@ notation: /why
 
 ## Docs
 
-- [Getting started](getting_started.html.md): Install and project setup
-- [Tutorial](tutorials/tutorial.html.md): End-to-end nbdev walkthrough
-- [Best practices](tutorials/best_practices.html.md): Workflow and repo conventions
-- [API list](apilist.txt): All nbdev functions and methods
+- [Getting Started](getting_started.html.md): Create delightful software with Jupyter Notebooks
 
-## Optional
+## Tutorials
 
-- [Git-friendly Jupyter](tutorials/git_friendly_jupyter.html.md): Git hooks for clean diffs and merges
-- [Blogging](tutorials/blogging.html.md): Blog with notebooks
-- [Pre-commit hooks](tutorials/pre_commit.html.md): Git pre-commit hooks
-- [Documentation-only sites](tutorials/docs_only.html.md): Quarto docs site without a library
-- [Modular nbdev](tutorials/modular_nbdev.html.md): Use tools independently
-- [Writing nbdev plugins](tutorials/extensions.html.md): Custom NBProcessor processors
-- [Migrating](tutorials/migrating.html.md): Migrate nbdev1 repo to nbdev2+
-- [nbdev.clean](api/clean.html.md): Strip superfluous metadata from notebooks
-- [nbdev.cli](api/cli.html.md): CLI commands
+- [End-To-End Walkthrough](tutorials/tutorial.html.md): A step-by-step guide to using nbdev
+- [Notebook Best Practices](tutorials/best_practices.html.md): How to write great nbdev notebooks
+- [Qmd Documents](tutorials/qmd_intro.html.md): Introduction to qmd -- markdown on steroids
+- [Git-Friendly Jupyter](tutorials/git_friendly_jupyter.html.md): How to use nbdev hooks for git-friendly Jupyter notebooks
+- [Blogging](tutorials/blogging.html.md): Creating a blog with notebooks
+- [Pre-Commit Hooks](tutorials/pre_commit.html.md): How to use nbdev's git pre-commit hooks
+- [Documentation Only Sites](tutorials/docs_only.html.md): How to create nbdev powered docs without a library!
+- [Writing nbdev plugins](tutorials/extensions.html.md): How to customize nbdev processors to do what you want
+- [nbdev1 Migration](tutorials/migrating.html.md): How to change your nbdev1 repo to work with nbdev2
+- [Modular nbdev](tutorials/modular_nbdev.html.md): How to use nbdev's various tools separately
+
+## Explanations
+
+- [Configuration](explanations/config.html.md): The nbdev configuration file
+- [Directives](explanations/directives.html.md): A cheat sheet of directives available in nbdev.
+- [Docs Website](explanations/docs.html.md): How nbdev renders a documentation website for your project.
+- [Why nbdev](explanations/why_nbdev.html.md): Why we develop software with nbdev
+
+## API
+
 - [nbdev.config](api/config.html.md): Configuring nbdev and bootstrapping notebook export
-- [nbdev.diff](api/diff.html.md): Cell-level git diffs for notebooks
-- [nbdev.doclinks](api/doclinks.html.md): Generating a documentation index from a module
-- [nbdev.export](api/export.html.md): Exporting a notebook to a library
-- [nbdev.frontmatter](api/frontmatter.html.md): A YAML and formatted-markdown frontmatter processor
 - [nbdev.maker](api/maker.html.md): Create one or more modules from selected notebook cells
-- [nbdev.merge](api/merge.html.md): Fix merge conflicts in jupyter notebooks
-- [nbdev.migrate](api/migrate.html.md): Utilities for migrating to nbdev
 - [nbdev.process](api/process.html.md): A notebook processor
-- [nbdev.processors](api/processors.html.md): Some processors for NBProcessor
-- [nbdev.qmd](api/qmd.html.md): Basic qmd generation helpers (experimental)
-- [nbdev.quarto](api/quarto.html.md): Install and interact with Quarto from nbdev
-- [nbdev.release](api/release.html.md): Auto-generated tagged releases and release notes from GitHub issues
-- [nbdev.serve](api/serve.html.md): A parallel notebook and Quarto processor (experimental)
-- [nbdev.showdoc](api/showdoc.html.md): Display symbol documentation in notebook and website
+- [nbdev.export](api/export.html.md): Exporting a notebook to a library
+- [nbdev.doclinks](api/doclinks.html.md): Generating a documentation index from a module
 - [nbdev.sync](api/sync.html.md): Propagate small changes in the library back to notebooks
+- [nbdev.merge](api/merge.html.md): Fix merge conflicts in jupyter notebooks
+- [nbdev.showdoc](api/showdoc.html.md): Display symbol documentation in notebook and website
+- [nbdev.frontmatter](api/frontmatter.html.md): A YAML and formatted-markdown frontmatter processor
+- [nbdev.processors](api/processors.html.md): Some processors for NBProcessor
+- [nbdev.clean](api/clean.html.md): Strip superfluous metadata from notebooks
 - [nbdev.test](api/test.html.md): Run unit tests on notebooks in parallel
+- [nbdev.cli](api/cli.html.md): CLI commands
+- [nbdev.quarto](api/quarto.html.md): Install and interact with Quarto from nbdev
+- [nbdev.qmd](api/qmd.html.md): Basic qmd generation helpers (experimental)
+- [nbdev.migrate](api/migrate.html.md): Utilities for migrating to nbdev
+- [nbdev.serve](api/serve.html.md): A parallel notebook and Quarto processor (experimental)
+- [nbdev.release](api/release.html.md): Auto-generated tagged releases and release notes from GitHub issues
+- [nbdev.diff](api/diff.html.md): Cell-level git diffs for notebooks
 
 <!-- Generated by pyskills-llms; edit nbdev/skill.py, not this file -->
