@@ -2,6 +2,14 @@
 
 <!-- do not remove -->
 
+## 3.3.34
+
+### New Features
+
+- Fall back to exported index.ipynb markdown for llms.txt when skill.py is absent, tighten skill.py ([#1673](https://github.com/AnswerDotAI/nbdev/issues/1673))
+- Adopt pyskills.docs, tomlkit, fastgit, and fastcore helpers for sidebar, llms.txt, shortcodes, config, and GFM rendering ([#1672](https://github.com/AnswerDotAI/nbdev/issues/1672))
+
+
 ## 3.3.33
 
 ### New Features
