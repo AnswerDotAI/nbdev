@@ -234,10 +234,14 @@ def nbdev_contributing(
     _render_gfm_doc('contributing_nb', 'contributing.ipynb', 'CONTRIBUTING.md', path=path, chk_time=chk_time)
 
 # %% ../nbs/api/14_quarto.ipynb #8e1627d3
-def _fix_quarto_nav(doc_path):
+def _fix_quarto_nav_src(txt):
     "Anchor quarto-nav.js's clean-URL regex, which otherwise breaks `index.html.md` alternate-format links (quarto-dev/quarto-cli#14667)"
+    return txt.replace(r'.replace(/\/index\.html/, "/")', r'.replace(/\/index\.html(?=[?#]|$)/, "/")')
+
+def _fix_quarto_nav(doc_path):
+    "Patch `site_libs/quarto-nav/quarto-nav.js` in `doc_path` using `_fix_quarto_nav_src`"
     p = Path(doc_path)/'site_libs/quarto-nav/quarto-nav.js'
-    if p.exists(): p.write_text(p.read_text().replace(r'.replace(/\/index\.html/, "/")', r'.replace(/\/index\.html(?=[?#]|$)/, "/")'))
+    if p.exists(): p.write_text(_fix_quarto_nav_src(p.read_text()))
 
 # %% ../nbs/api/14_quarto.ipynb #37d16049
 @call_parse

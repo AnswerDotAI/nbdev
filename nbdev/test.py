@@ -67,12 +67,12 @@ def _skip_cell(nb, skip_flags=None, force_flags=None):
     return _f
 
 def nb_test_cells(
-    fn, # Notebook path
+    fn, # Notebook path or `Notebook`
     skip_flags=None, # Flags marking cells to skip
     force_flags=None, # Flags marking cells to always run
 ):
     "The cells `test_nb` would run in the notebook at `fn`"
-    nb = NBProcessor(fn, rm_directives=False, process=True).nb
+    nb = NBProcessor(nb=fn, rm_directives=False, process=True).nb if isinstance(fn, dict) else NBProcessor(fn, rm_directives=False, process=True).nb
     skip = _skip_cell(nb, skip_flags, force_flags)
     return [c for c in nb.cells if not skip(c)]
 

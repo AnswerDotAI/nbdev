@@ -37,6 +37,8 @@ class ExportModuleProc:
     _exports_,_exportd_=_export_,_exporti_
 
 # %% ../nbs/api/04_export.ipynb #76717e36
+def _has_code_export(cells): return any(o.cell_type=='code' and 'exportd' not in o.directives_ for o in cells)
+
 def nb_export(
     nbname:str,        # Filename of notebook
     lib_path:str=None, # Path to destination library.  If not in a nbdev project, defaults to current directory.
@@ -52,7 +54,7 @@ def nb_export(
     nb = NBProcessor(nbname, [exp]+L(procs), debug=debug)
     nb.process()
     for mod,cells in exp.modules.items():
-        if first(1 for o in cells if o.cell_type=='code' and 'exportd' not in o.directives_):
+        if _has_code_export(cells):
             all_cells = exp.in_all[mod]
             nm = ifnone(name, getattr(exp, 'default_exp', None) if mod=='#' else mod)
             if not nm:

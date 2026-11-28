@@ -224,7 +224,7 @@ def _build_classifiers(d):
     return cs
 
 # %% ../nbs/api/16_migrate.ipynb #796a2c4b
-def _nbdev_migrate_config(d, path):  # Config dict from settings.ini
+def _nbdev_migrate_config(d):  # Config dict from settings.ini
     "Migrate settings.ini dict to pyproject.toml string"
     repo = d.get('repo', '')
     user = d.get('user', '')
@@ -235,7 +235,6 @@ def _nbdev_migrate_config(d, path):  # Config dict from settings.ini
     doc_host = d.get('doc_host', '')
     doc_baseurl = d.get('doc_baseurl', '')
     doc_url = (doc_host.rstrip('/') + doc_baseurl) if doc_host else (f"https://{user}.github.io/{repo}/" if user else '')
-    set_version(path/lib_path, d.get('version', '0.0.1'))
     lib_name = d.get('lib_name', repo)
     txt = pyproject_tmpl.format(name=lib_name, lib_path=lib_path, description=d.get('description', ''),
         min_python=d.get('min_python', '3.11'), license=_license_map.get(d.get('license', ''), d.get('license', 'Apache-2.0')),
@@ -261,7 +260,6 @@ def _nbdev_migrate_config(d, path):  # Config dict from settings.ini
     if nbdev_settings:
         nbdev_toml = '\n'.join(f'{k} = {_toml_val(v)}' for k,v in nbdev_settings.items())
         txt = txt.rstrip() + '\n' + nbdev_toml + '\n'
-    _migrate_workflows(path)
     return txt
 
 # %% ../nbs/api/16_migrate.ipynb #a9534478
@@ -272,6 +270,9 @@ def nbdev_migrate_config(path:str='.'):  # Project root containing settings.ini
     ini = path/'settings.ini'
     if not ini.exists(): return print(f"No settings.ini found at {ini}")
     cfg = Config(path, 'settings.ini')
-    txt = _nbdev_migrate_config(cfg.d, path)
+    lib_path = cfg.d.get('lib_path', cfg.d.get('repo', '').replace('-', '_'))
+    set_version(path/lib_path, cfg.d.get('version', '0.0.1'))
+    txt = _nbdev_migrate_config(cfg.d)
+    _migrate_workflows(path)
     (path/'pyproject.toml').write_text(txt)
     print(f"Created {path/'pyproject.toml'}. You can now delete {ini} and setup.py (if present)")
