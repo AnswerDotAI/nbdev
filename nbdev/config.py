@@ -319,7 +319,7 @@ def _pkg_mods(path):
         d = _mod_docstr(p)
         if not _substantive(d): continue
         nm = '.'.join((Path(path).name, *p.relative_to(path).with_suffix('').parts))
-        summ = ' '.join(d.split('\n\n')[0].splitlines())
+        summ = split_first_para(d)[0].strip()
         res.append((nm, summ))
     return res
 

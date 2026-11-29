@@ -17,19 +17,15 @@ from fastcore.script import *
 from fastcore.utils import *
 from fastcore.meta import delegates
 from fastcore.net import urlread
-from fastcore.pyparse import parse_py, parse_py_file, patch_targets
+from fastcore.pyparse import parse_py, patch_targets
 from fastcore.project import set_py_var
 
 import builtins,contextlib
-import importlib
 
 from io import BytesIO
 from collections import defaultdict
 from urllib.parse import urljoin
-from functools import lru_cache
-from types import ModuleType
-
-from importlib.metadata import entry_points
+from pyskills.docs import DocLookup
 
 # %% ../nbs/api/05_doclinks.ipynb #a53fc2bb
 def patch_name(o):
@@ -167,115 +163,13 @@ def create_index(url, pre=None):
             if modparts: syms['.'.join(modparts)][k] = v
     return syms
 
-# %% ../nbs/api/05_doclinks.ipynb #98a6ee7a
-import importlib
-from functools import lru_cache
-
-# %% ../nbs/api/05_doclinks.ipynb #c30ec2fe
-def _find_mod(mod):
-    mp,_,mr = mod.partition('/')
-    spec = importlib.util.find_spec(mp)
-    if not spec: return
-    loc = Path(spec.origin).parent
-    return loc/mr
-
-@lru_cache(None)
-def _get_exps(mod):
-    "Get the line numbers for function and class definitions in module"
-    mf = _find_mod(mod)
-    if not mf: return {}
-    m = parse_py_file(mf)
-    d = {t: sym.lineno for sym in m.defs for t in L(patch_name(sym))}
-    for cls in m.classes: d.update({sub.qualname: sub.lineno for sub in cls.defs})
-    return d
-
-def _lineno(sym, fname): return _get_exps(fname).get(sym, None) if fname else None
-
-# %% ../nbs/api/05_doclinks.ipynb #c1b8c9fa
-def _qual_sym(s, settings):
-    "Get qualified nb, py, and github paths for a symbol s"
-    if not isinstance(s,tuple): return s
-    nb,py = s
-    nbbase = urljoin(settings["doc_host"]+'/',settings["doc_baseurl"])
-    nb = urljoin(nbbase+'/', nb)
-    gh = urljoin(settings["git_url"]+'/', f'blob/{settings["branch"]}/{py}')
-    return nb,py,gh
-
-def _qual_mod(mod_d, settings): return {sym:_qual_sym(s, settings) for sym,s in mod_d.items()}
-def _qual_syms(entries):
-    settings = entries['settings']
-    if 'doc_host' not in settings: return entries
-    return {'syms': {mod:_qual_mod(d, settings) for mod,d in entries['syms'].items()}, 'settings':settings}
-
-# %% ../nbs/api/05_doclinks.ipynb #53505fa4
-_re_backticks = re.compile(r'`([^`\s]+?)(?:\(\))?`')
-_re_linkify = re.compile(r'\[(?:`[^`]*`|[^\]`])*\](?:\((?:[^()]|\([^()]*\))*\)|\[[^\]]*\])?|' + _re_backticks.pattern)
-
-# %% ../nbs/api/05_doclinks.ipynb #3a24b883
-@lru_cache(None)
-def _build_lookup_table(strip_libs=None, incl_libs=None, skip_mods=None):
-    cfg = get_config(also_settings=True)
-    if strip_libs is None:
-        try: strip_libs = cfg.get('strip_libs') or cfg.lib_name
-        except FileNotFoundError: strip_libs = 'nbdev'
-    skip_mods = setify(skip_mods)
-    strip_libs = L(strip_libs.split() if isinstance(strip_libs, str) else strip_libs)
-    if incl_libs is not None: incl_libs = (L(incl_libs)+strip_libs).unique()
-    entries = {}
-    eps = entry_points(group='nbdev')
-    
-    for o in eps:
-        if incl_libs is not None and o.dist.name not in incl_libs: continue
-        try: entries[o.name] = _qual_syms(o.load())
-        except Exception: pass
-    py_syms = merge(*L(o['syms'].values() for o in entries.values()).concat())
-    for m in strip_libs:
-        if m in entries:
-            _d = entries[m]
-            stripped = {}
-            for mod, dets in _d['syms'].items():
-                if mod not in skip_mods:
-                    for k,v in dets.items():
-                        k = remove_prefix(k,f"{mod}.")
-                        if k not in stripped: stripped[k] = v
-            py_syms = merge(stripped, py_syms)
-    return entries,py_syms
-
 # %% ../nbs/api/05_doclinks.ipynb #3257b6bf
-class NbdevLookup:
-    "Mapping from symbol names to docs and source URLs"
-    def __init__(self, strip_libs=None, incl_libs=None, skip_mods=None, ns=None):
-        self.entries,self.syms = _build_lookup_table(strip_libs, incl_libs, skip_mods)
-        self.aliases = {n:o.__name__ for n,o in (ns or {}).items() if isinstance(o, ModuleType)}
-        
-    def __getitem__(self, s): 
-        if '.' in s:
-            pre,post = s.split('.', 1)
-            if pre in self.aliases: s = f"{self.aliases[pre]}.{post}"
-        return self.syms.get(s, None)
-
-    def doc(self, sym):
-        "Link to docs for `sym`"
-        res = self[sym]
-        return res[0] if isinstance(res, tuple) else res
-
-    def code(self, sym):
-        "Link to source code for `sym`"
-        res = self[sym]
-        if not isinstance(res, tuple): return None
-        _,py,gh = res
-        line = _lineno(sym, py)
-        return f'{gh}#L{line}'
-    
-    def _link_sym(self, m):
-        l = m.group(1)
-        if l is None: return m.group(0)
-        s = self.doc(l)
-        if s is None: return m.group(0)
-        l = l.replace('\\', r'\\')
-        if m.group(0).endswith('()`'): l += '()'
-        return rf"[`{l}`]({s})"
-
-    def link_line(self, l): return _re_linkify.sub(self._link_sym, l)
-
-    def linkify(self, md): return md_sub(_re_linkify, self._link_sym, md, skip_inline=False)
+class NbdevLookup(DocLookup):
+    "Mapping from symbol names to docs and source URLs, defaulting `strip_libs` from nbdev config"
+    def __init__(self, strip_libs=None, incl_libs=None, skip_mods=None, ns=None, extra=None):
+        if strip_libs is None:
+            try:
+                cfg = get_config(also_settings=True)
+                strip_libs = cfg.get('strip_libs') or cfg.lib_name
+            except FileNotFoundError: strip_libs = 'nbdev'
+        super().__init__(strip_libs=strip_libs, incl_libs=incl_libs, skip_mods=skip_mods, ns=ns, extra=extra)
