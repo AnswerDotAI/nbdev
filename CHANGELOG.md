@@ -2,6 +2,13 @@
 
 <!-- do not remove -->
 
+## 3.3.35
+
+### New Features
+
+- Subclass NbdevLookup from pyskills DocLookup and use `split_first_para` for module summaries ([#1674](https://github.com/AnswerDotAI/nbdev/issues/1674))
+
+
 ## 3.3.34
 
 ### New Features
