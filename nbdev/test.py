@@ -91,7 +91,7 @@ def test_nb(
     basepath=None,  # path to add to sys.path
     verbose=False,  # stream stdout/stderr from cells to console?
     save=False,  # write outputs back to notebook on success?
-    profile:bool=None, # load the IPython profile, as `ipykernel` does? (default: `exec_profile` config key)
+    use_ipython:bool=False, # Run with real IPython instead of the lightweight shell
     cell_timeout:int=600, # seconds before each cell times out (None: no limit)
     cell_timing_min:float=None # print cells slower than this many seconds (None: no timing output)
 ):
@@ -113,8 +113,7 @@ def test_nb(
             if cell_timing_min is not None and elapsed > cell_timing_min: print(f'{fn.name}:{cell.id}: {elapsed:.3f}s')
 
         start = time.time()
-        if profile is None: profile = bool(get_config(fn.parent).exec_profile)
-        k = _import_capture_shell()(fn, profile=profile)
+        k = _import_capture_shell()(fn, use_ipython=use_ipython)
         _cur_shell[0] = k
         if do_print: print(f'Starting {fn}')
         try:
@@ -158,6 +157,7 @@ def nbdev_test(
     save:bool=False, # Write outputs back to notebooks on success?
     cell_timeout:int=None, # Seconds before each cell times out (0: no limit; default `cell_timeout` config, 600)
     cell_timing_min:float=None, # Print cells slower than this many seconds (default `cell_timing_min` config, else none)
+    use_ipython:bool=False, # Run with real IPython (also enabled by the test_use_ipython config)
     **kwargs
 ):
     "Test in parallel notebooks matching `path`, each in a process of its own, passing along `flags`"
@@ -180,7 +180,7 @@ def nbdev_test(
         try:
             results = parallel(test_nb, files, skip_flags=skip_flags, force_flags=force_flags, n_workers=n_workers,
                 basepath=cfg.config_path, pause=pause, do_print=do_print, verbose=verbose, save=save,
-                cell_timeout=cell_timeout or None, cell_timing_min=cell_timing_min, max_tasks_per_child=1)
+                cell_timeout=cell_timeout or None, cell_timing_min=cell_timing_min, use_ipython=use_ipython or cfg.test_use_ipython, max_tasks_per_child=1)
         except KeyboardInterrupt:
             sys.stderr.write('\nnbdev-test interrupted; in-flight notebook stacks shown above\n')
             sys.exit(130)

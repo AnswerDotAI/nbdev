@@ -22,7 +22,7 @@ dependencies = [ "fastcore>=2.3.8", "astunparse", "ghapi>=2.0.2", "watchdog", "a
     "setuptools", "build", "fastgit>=0.0.7", "pyyaml", "pyskills>=0.0.41", "tomlkit>=0.13", ]
 
 [project.optional-dependencies]
-exec = [ "execnb>=0.3.3" ]
+exec = [ "execnb>=0.3.5" ]
 dev = [ "nbdev[exec]", "ipywidgets", "nbdev-numpy", "nbdev-stdlib", "pandas", "matplotlib", "black", "svg.py", "sphinx", "plum-dispatch", "nbclient", "ipykernel", "pytest", ]
 
 [project.urls]

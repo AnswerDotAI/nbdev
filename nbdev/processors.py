@@ -259,7 +259,7 @@ class exec_show_docs(Processor):
         self.flags = set(flags.split() if isinstance(flags, str) else flags)
         try: from execnb.shell import CaptureShell
         except ImportError as e: raise CliError("`execnb` is required to execute notebooks; install with: pip install 'nbdev[exec]'") from e
-        self.k = CaptureShell(profile=bool(cfg.exec_profile))
+        self.k = CaptureShell()
         self.k.run_cell('from nbdev.showdoc import show_doc')
 
     def __call__(self, cell):
