@@ -12,11 +12,11 @@ from fastcore.foundation import L,star
 from nbdev import qmd
 
 def img(fname, classes=None, **kwargs): return qmd.img(f"images/{fname}", classes=classes, **kwargs)
-def btn(txt, link): return qmd.btn(txt, link=link, classes=['btn-action-primary', 'btn-action', 'btn', 'btn-success', 'btn-lg'])
+def btn(txt, link): return qmd.btn(txt, link=link, classes=['btn-action-primary', 'btn-action'])
 def banner(txt, classes=None, style=None): return qmd.div(txt, L('hero-banner')+classes, style=style)
 
 features = L(
-    ('docs', 'Beautiful technical documentation and scientific articles with Quarto'),
+    ('docs', 'Beautiful technical documentation and scientific articles with Octavo'),
     ('testing', 'Out-of-the-box continuous integration with GitHub Actions'),
     ('packaging', 'Publish code to PyPI and conda, and prose to GitHub Pages'),
     ('vscode', 'Two-way sync with your favourite IDEs'),
@@ -33,22 +33,18 @@ testms = L(
     ('hugo-bowne-anderson.jpeg', 'Hugo Bowne-Anderson', 'Head of Developer Relations, Outerbounds', 'Nbdev has transformed the way we write documentation. Gone are the days of worrying about broken code examples when our API changes or due to human errors associated with copying & pasting code into markdown files. The authoring experience of nbdev is also powerful, allowing us to write prose and live code in a unified interface, which allows more experimentation with technical content. On top of this,  nbdev allows us to include unit tests in our documentation which mitigates the burden of maintaining the docs over time.')
 )
 
-def industry(im, **kwargs): return qmd.div(img(im, **kwargs), ["g-col-12", "g-col-sm-6", "g-col-md-3"])
-
 def testm(im, nm, detl, txt):
     return qmd.div(f"""{img(im, link=True)}
 
-# {nm}
+<p class="testimonial-name">{nm}</p>
+<p class="testimonial-role">{detl}</p>
+<p class="testimonial-quote">{txt}</p>""", "testimonial")
 
-## {detl}
+expert_d = qmd.div('\n'.join(testms.map(star(testm))), ['content-block', 'testimonial-grid'])
 
-### {txt}""", ["testimonial", "g-col-12", "g-col-md-6"])
+def feature(im, desc): return qmd.div(f"{img(im+'.svg')}\n\n{desc}\n", 'feature')
 
-expert_d = qmd.div('\n'.join(testms.map(star(testm))), ['content-block', 'grid', 'gap-4'])
-
-def feature(im, desc): return qmd.div(f"{img(im+'.svg')}\n\n{desc}\n", ['feature', 'g-col-12', 'g-col-sm-6', 'g-col-md-4'])
-
-feature_d = qmd.div('\n'.join(features.map(star(feature))), ['grid', 'gap-4'], style={"padding-bottom": "60px"})
+feature_d = qmd.div('\n'.join(features.map(star(feature))), 'feature-grid')
 
 def b(*args, **kwargs): print(banner (*args, **kwargs))
 def d(*args, **kwargs): print(qmd.div(*args, **kwargs))
@@ -65,17 +61,17 @@ b(f"""# <span style='color:#009AF1'>Create delightful software</span><br>with Ju
 
 {img('card.png', style={"margin-top": "40px", "margin-bottom": "40px"}, link=True)}""", "content-block")
 
-industries = '\n'.join([
-    industry('netflix.svg', height=26, relative=("top",1)),
-    industry('transform.svg', height=26, relative=("bottom",1)),
-    industry('outerbounds.svg', height=26, relative=("bottom",1)),
-    industry('novetta.svg', height=30, relative=("top",1)),
-    industry('amd.svg', height=22),
-    industry('overstory.png', height=26),
-    industry('bom.png', height=46, relative=("bottom",12)),
-    industry('lyft.svg', height=34),
+industries = '\n\n'.join([
+    img('netflix.svg', height=26, relative=("top",1)),
+    img('transform.svg', height=26, relative=("bottom",1)),
+    img('outerbounds.svg', height=26, relative=("bottom",1)),
+    img('novetta.svg', height=30, relative=("top",1)),
+    img('amd.svg', height=22),
+    img('overstory.png', height=26),
+    img('bom.png', height=46),
+    img('lyft.svg', height=34),
 ])
-industries = qmd.div(industries, 'grid', style={"column-gap": "50px"})
+industries = qmd.div(industries, 'industry-grid')
 
 b(f"""## <span style='color:#009AF1'>Trusted</span> in industry
 
