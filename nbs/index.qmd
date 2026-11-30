@@ -1,0 +1,80 @@
+---
+title: Home
+pagetitle: nbdev – Create delightful software with Jupyter Notebooks
+page-layout: custom
+css: index.css
+toc: false
+image: https://nbdev.fast.ai/images/card.png
+description: Write, test, document, and distribute software packages and technical articles — all in one place, your notebook.
+---
+
+```{python}
+#| echo: false
+from _index import industry_grid, feature_grid, testimonial_grid
+```
+
+::: {.hero-banner .content-block}
+
+# <span style='color:#009AF1'>Create delightful software</span><br>with Jupyter Notebooks
+
+### Write, test, document, and distribute software packages and technical articles — all in one place, your notebook.
+
+[Get started](/getting_started.ipynb){.btn-action-primary .btn-action role="button"}
+
+[![](images/card.png){style="margin-top: 40px; margin-bottom: 40px"}](images/card.png)
+
+:::
+
+::: {.hero-banner .mid-content}
+
+## <span style='color:#009AF1'>Trusted</span> in industry
+
+```{python}
+#| echo: false
+#| output: asis
+print(industry_grid())
+```
+
+:::
+
+::: {.content-block}
+
+::: {.hero-banner}
+
+## <span style='color:#009AF1'>Interactive programming</span><br>without compromise
+
+### Traditional programming environments throw away the result of your exploration in REPLs or notebooks. nbdev makes exploration an integral part of your workflow, all while promoting software engineering best practices.
+
+:::
+
+```{python}
+#| echo: false
+#| output: asis
+print(feature_grid())
+```
+
+:::
+
+::: {.mid-content}
+
+::: {.hero-banner}
+
+## Here's what experts are saying
+
+:::
+
+```{python}
+#| echo: false
+#| output: asis
+print(testimonial_grid())
+```
+
+:::
+
+::: {.hero-banner .content-block style="margin-top: 40px"}
+
+## Get started in seconds
+
+[Install nbdev](/getting_started.ipynb){.btn-action-primary .btn-action role="button"}
+
+:::
