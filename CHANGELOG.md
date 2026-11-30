@@ -2,6 +2,13 @@
 
 <!-- do not remove -->
 
+## 3.3.37
+
+### New Features
+
+- Add Octavo backend and migration CLI, render README via Octavo, and replace pyskills with aai-octavo ([#1676](https://github.com/AnswerDotAI/nbdev/issues/1676))
+
+
 ## 3.3.36
 
 ### New Features
