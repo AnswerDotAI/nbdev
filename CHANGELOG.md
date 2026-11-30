@@ -2,6 +2,13 @@
 
 <!-- do not remove -->
 
+## 3.3.36
+
+### New Features
+
+- Replace `exec_profile` with `test_use_ipython` config and `use_ipython` option ([#1675](https://github.com/AnswerDotAI/nbdev/issues/1675))
+
+
 ## 3.3.35
 
 ### New Features
