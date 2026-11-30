@@ -2,6 +2,13 @@
 
 <!-- do not remove -->
 
+## 3.3.38
+
+### Bugs Squashed
+
+- Fix f str ([#1677](https://github.com/AnswerDotAI/nbdev/issues/1677))
+
+
 ## 3.3.37
 
 ### New Features
