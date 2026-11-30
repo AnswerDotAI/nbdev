@@ -19,7 +19,7 @@ classifiers = [
 ]
 dynamic = ["version"]
 dependencies = [ "fastcore>=2.3.8", "astunparse", "ghapi>=2.0.2", "watchdog", "asttokens",
-    "setuptools", "build", "fastgit>=0.0.7", "pyyaml", "aai-octavo>=0.0.5", "tomlkit>=0.13", ]
+    "setuptools", "build", "fastgit>=0.0.7", "pyyaml", "aai-octavo>=0.0.7", "tomlkit>=0.13", ]
 
 [project.optional-dependencies]
 exec = [ "execnb>=0.3.5" ]
