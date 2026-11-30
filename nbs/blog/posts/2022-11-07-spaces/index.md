@@ -113,11 +113,6 @@ iface.launch(height=450, width=500)
     
     To create a public link, set `share=True` in `launch()`.
 
-```{python}
-#| echo: false
-# this cell is required in order to spoof quarto to allow me to put an image directly after a cell output.
-```
-
 ![](gradio_local.png)
 
 :::

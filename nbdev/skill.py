@@ -48,6 +48,6 @@ notation: /why
 
 - `#| hide`: distracting necessities; exported `_helpers` needn't be public; `#| eval: false`: must not run, not broken; later cells can't use its state
 - `export`: cell metadata `{"nbdev": {"export": "true"}}` (in `aidialog`: `export=True`); other directives as comments; `[tool.nbdev] to_meta = ["export"]` enforces on `nbdev-clean`
-- `pyproject.toml`, not `settings.ini`: `[tool.nbdev]` settings, version via `dynamic = ["version"]` in `__init__.py` (see `explanations/config.html.md`)
-- CLIs hyphenated (`nbdev-export`, `nbdev-test`), Python names underscored; actions `fastai/workflows/nbdev3-ci`, `quarto-ghp3`
+- `pyproject.toml`, not `settings.ini`: `[tool.nbdev]` settings, version via `dynamic = ["version"]` in `__init__.py` (see `explanations/config.md`)
+- CLIs hyphenated (`nbdev-export`, `nbdev-test`), Python names underscored; actions `fastai/workflows/nbdev3-ci`, `octavo-docs`
 """

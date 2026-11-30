@@ -1,0 +1,32 @@
+math: dollars
+title: nbdev
+site-url: https://nbdev.fast.ai
+favicon: favicon.png
+description: Create delightful software with Jupyter Notebooks
+open-graph: true
+twitter-card: true
+toc: true
+toc-depth: 4
+exclude: []
+nav-links:
+- text: Get Started
+  href: getting_started.html
+- text: Tutorial
+  href: tutorials/tutorial.html
+- text: Blog
+  href: blog/index.html
+- text: Help
+  children:
+  - text: Report an Issue
+    href: https://github.com/fastai/nbdev/issues
+  - text: Fast.ai Forum
+    href: https://forums.fast.ai/
+  - text: FAQ
+    href: getting_started.html#faq
+tools:
+- icon: github
+  href: https://github.com/fastai/nbdev
+  label: GitHub
+- icon: x
+  href: https://twitter.com/fastdotai
+  label: Fast.ai Twitter
