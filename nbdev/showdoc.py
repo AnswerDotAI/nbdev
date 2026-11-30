@@ -30,7 +30,8 @@ class BasicMarkdownRenderer(MarkdownRenderer):
         src = NbdevLookup().code(self.fn)
         if src: doc += _ext_link(src, 'source', 'style="float:right; font-size:smaller"') + '\n\n'
         h = '#'*self.title_level
-        doc += f"{h} {self.nm.replace('__', r'\_\_')}\n\n"
+        name = self.nm.replace('__', r'\_\_')
+        doc += f"{h} {name}\n\n"
         return doc+super()._repr_markdown_()
 
 # %% ../nbs/api/08_showdoc.ipynb #1256ef79
