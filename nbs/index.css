@@ -216,7 +216,6 @@ body {
 
 .feature {
   font-size: 16px;
-  min-height: 210px;
   background: var(--background-2);
   border-radius: 12px;
   padding: 30px;
@@ -233,6 +232,11 @@ body {
 .feature p {
   margin: 0;
 }
+
+.feature h3 { margin: 0 0 10px; font-size: 20px; font-weight: bold; }
+
+.feature a, footer.site a { color: #5BC0FF; text-decoration: none; }
+.feature a:hover, footer.site a:hover { text-decoration: underline; }
 
 .btn-action-primary {
   color: #F9FAFB;

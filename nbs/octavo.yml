@@ -3,6 +3,7 @@ title: nbdev
 site-url: https://nbdev.fast.ai
 favicon: favicon.png
 description: Create delightful software with Jupyter Notebooks
+footer: '<footer class="site">Archived nbdev v3 documentation. For shipping projects fast, use <a href="https://ship.fast.ai">fastship</a>.</footer>'
 open-graph: true
 twitter-card: true
 toc: true

@@ -1,80 +1,65 @@
 ---
 title: Home
-pagetitle: nbdev – Create delightful software with Jupyter Notebooks
+pagetitle: nbdev – Replaced by fastship
 page-layout: custom
 css: index.css
 toc: false
 image: https://nbdev.fast.ai/images/card.png
-description: Write, test, document, and distribute software packages and technical articles — all in one place, your notebook.
+description: For shipping projects fast, nbdev has been replaced by fastship (ship.fast.ai). Archived nbdev v3 documentation stays available here.
 ---
-
-```{python}
-#| echo: false
-from _index import industry_grid, feature_grid, testimonial_grid
-```
 
 ::: {.hero-banner .content-block}
 
-# <span style='color:#009AF1'>Create delightful software</span><br>with Jupyter Notebooks
+# <span style='color:#009AF1'>nbdev</span> is now <span style='color:#009AF1'>fastship</span>
 
-### Write, test, document, and distribute software packages and technical articles — all in one place, your notebook.
+### For shipping projects fast, use `fastship`. It combines `nbdev`, `fastship`, and `octavo` into one package for Python notebooks and modules, Rust, Zig, npm, documentation sites, and blogs.
 
-[Get started](/getting_started.ipynb){.btn-action-primary .btn-action role="button"}
-
-[![](images/card.png){style="margin-top: 40px; margin-bottom: 40px"}](images/card.png)
-
-:::
-
-::: {.hero-banner .mid-content}
-
-## <span style='color:#009AF1'>Trusted</span> in industry
-
-```{python}
-#| echo: false
-#| output: asis
-print(industry_grid())
-```
-
-:::
-
-::: {.content-block}
-
-::: {.hero-banner}
-
-## <span style='color:#009AF1'>Interactive programming</span><br>without compromise
-
-### Traditional programming environments throw away the result of your exploration in REPLs or notebooks. nbdev makes exploration an integral part of your workflow, all while promoting software engineering best practices.
-
-:::
-
-```{python}
-#| echo: false
-#| output: asis
-print(feature_grid())
-```
+[Go to fastship](https://ship.fast.ai){.btn-action-primary .btn-action role="button"}
 
 :::
 
 ::: {.mid-content}
 
-::: {.hero-banner}
+::: {.hero-banner .content-block}
 
-## Here's what experts are saying
+## Archived `nbdev` v3 documentation
 
-:::
-
-```{python}
-#| echo: false
-#| output: asis
-print(testimonial_grid())
-```
+### Existing `nbdev` v3 pages stay available here while projects move to `fastship`.
 
 :::
 
-::: {.hero-banner .content-block style="margin-top: 40px"}
+::: {.content-block .feature-grid}
 
-## Get started in seconds
+::: {.feature}
+### [Get Started](getting_started.ipynb)
 
-[Install nbdev](/getting_started.ipynb){.btn-action-primary .btn-action role="button"}
+Installation, workflow overview, and frequently asked questions for `nbdev` v3.
+:::
+
+::: {.feature}
+### [Tutorials](tutorials/index.md)
+
+End-to-end walkthrough, notebook best practices, blogging, pre-commit hooks, and extensions.
+:::
+
+::: {.feature}
+### [Explanations](explanations/index.md)
+
+Configuration, directives, documentation builds, and the design behind `nbdev`.
+:::
+
+::: {.feature}
+### [API Reference](api/index.md)
+
+Submodule reference for `nbdev` v3.
+:::
+
+::: {.feature}
+### [Blog](blog/index.md)
+
+Announcements and articles from the `nbdev` project.
+:::
+
+:::
 
 :::
