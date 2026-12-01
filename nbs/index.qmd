@@ -12,7 +12,7 @@ description: For shipping projects fast, nbdev has been replaced by fastship (sh
 
 # <span style='color:#009AF1'>nbdev</span> is now <span style='color:#009AF1'>fastship</span>
 
-### For shipping projects fast, use `fastship`. It combines `nbdev`, `fastship`, and `octavo` into one package for Python notebooks and modules, Rust, Zig, npm, documentation sites, and blogs.
+### For shipping projects fast, use `fastship`. It builds on ideas from `nbdev` and Quarto in one package for Python notebooks and modules, Rust, Zig, npm, documentation sites, and blogs.
 
 [Go to fastship](https://ship.fast.ai){.btn-action-primary .btn-action role="button"}
 
