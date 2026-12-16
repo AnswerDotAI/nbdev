@@ -64,7 +64,6 @@ def _get_modidx(py_path, code_root, nbs_path):
 
     d = {}
     for cell in _iter_py_cells(py_path):
-        if 'auto' in cell.nb: continue
         loc = nbpath2html(cell.nb_path.relative_to(nbs_path))
 
         def _stor(nm):
