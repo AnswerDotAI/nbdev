@@ -103,6 +103,10 @@ include = ["{lib_path}"]
 '''
 
 # %% ../nbs/api/01_config.ipynb #3fc5c33f
+def _toml_str(s):
+    "Escape `s` for use inside a double-quoted TOML basic string"
+    return tomlkit.string(s).as_string()[1:-1]
+
 @call_parse
 def nbdev_create_config(
     repo:str=None, # Repo name
@@ -130,6 +134,7 @@ def nbdev_create_config(
     if not author_email: raise ValueError("Could not infer `author_email` from git. Please pass --author-email explicitly.")
     branch = branch or inf.get('branch', 'main')
     description = description or inf.get('description', '')
+    description,author = _toml_str(description),_toml_str(author)
     
     lib_path = repo.replace('-', '_')
     git_url = f"https://github.com/{user}/{repo}" if user else ''

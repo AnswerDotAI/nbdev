@@ -36,6 +36,7 @@ d = { 'syms': { 'nbdev.clean': { 'nbdev.clean.nbdev_trust': ('api/clean.html#nbd
             'nbdev.config': { 'nbdev.config._git_repo': ('api/config.html#_git_repo', 'nbdev/config.py'),
                               'nbdev.config._get_info': ('api/config.html#_get_info', 'nbdev/config.py'),
                               'nbdev.config._fetch_from_git': ('api/config.html#_fetch_from_git', 'nbdev/config.py'),
+                              'nbdev.config._toml_str': ('api/config.html#_toml_str', 'nbdev/config.py'),
                               'nbdev.config.nbdev_create_config': ('api/config.html#nbdev_create_config', 'nbdev/config.py'),
                               'nbdev.config._has_nbdev': ('api/config.html#_has_nbdev', 'nbdev/config.py'),
                               'nbdev.config._find_nbdev_pyproject': ('api/config.html#_find_nbdev_pyproject', 'nbdev/config.py'),
