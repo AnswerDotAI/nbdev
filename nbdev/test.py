@@ -47,7 +47,7 @@ def _int_handler(signum, frame):
                 print('\n--- shell loop thread ---', file=buf)
                 traceback.print_stack(f, file=buf)
             with contextlib.suppress(RuntimeError):
-                for t in asyncio.all_tasks(k.loop):
+                for t in asyncio.all_tasks(getattr(k, '_loop', None) or k.loop):
                     print(f'\n{t}', file=buf)
                     buf.writelines(traceback.StackSummary.extract(_await_chain(t)).format())
         os.write(2, f'\n=== nbdev-test interrupted: {_cur_nb[0]} ===\n{buf.getvalue()}'.encode())
@@ -113,7 +113,9 @@ def test_nb(
             if cell_timing_min is not None and elapsed > cell_timing_min: print(f'{fn.name}:{cell.id}: {elapsed:.3f}s')
 
         start = time.time()
-        k = _import_capture_shell()(fn, use_ipython=use_ipython)
+        cls = _import_capture_shell()
+        kw = {'use_ipython':use_ipython} if use_ipython or 'use_ipython' in signature_ex(cls).parameters else {}
+        k = cls(fn, **kw)  # execnb 0.4.2 removed `use_ipython`
         _cur_shell[0] = k
         if do_print: print(f'Starting {fn}')
         try:
